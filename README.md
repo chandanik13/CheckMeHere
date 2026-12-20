@@ -1,26 +1,56 @@
-# Chandani Kumari · A moonlit journey
+# CheckMeHere 🌙
 
-A portfolio built with Next.js 15, React 19, TypeScript, GSAP, Lenis and Howler.
-The guide is a hand-drawn SVG character. The three landscapes and all audio are local assets. The theme, *Petal Hop*, is a playful original instrumental.
-No outside services or API keys are required at runtime.
+Hi, I’m Chandani Kumari, an Information Technology student at I2IT, Pune. This is my portfolio.
 
-## Start in VS Code
+I wanted to see what my journey through IT would look like as a little fantasy story. My skills ended up in a spellbook, my projects went into four treasure chests, and an elf came along to show you around.
 
-1. Extract the ZIP. Open the folder that contains `package.json` in VS Code.
-2. Install Node.js 22 or 24 LTS with npm. Open a new terminal in VS Code.
-3. Run these commands separately.
+Give her about eight seconds without moving your mouse. She’ll fall asleep.
+
+![A winding path through wildflowers above a moonlit valley](public/art/valley.webp)
+
+## What’s in the chests?
+
+- **Hybrid Resume Screener** ranks résumés against a job description. Before scoring, it checks for hidden text and sentences copied from the job description.
+- **AtomAlign** helps teams set goals and track progress. What you can do depends on whether you’re an employee, a manager or an admin.
+- **Linux Log Analyzer and Automated Intrusion Blocker** spots repeated failed SSH logins. It starts in dry-run mode so you can see which IPs it would block.
+- **TenantSplice** is my design for restoring one tenant’s accidentally deleted records while leaving everyone else’s data alone.
+
+One of the chests bites. I’ll let you find out which one.
+
+## A few things to try
+
+You can pick up the elf and drop her back on the path. The higher you lift her, the louder she lands. Choose **Enter with sound** to hear it, along with the background track, [*Petal Hop*](public/audio/theme.mp3).
+
+<details>
+<summary>There’s a hidden spell, too 🌸</summary>
+
+Type <code>frieren</code> anywhere on the page to fill the screen with flowers. The effect stays off if your device uses reduced motion.
+
+</details>
+
+## How I built it
+
+I used **Next.js 15, React 19 and TypeScript**. The elf is a [layered SVG](src/character/ElfArt.tsx), so her eyes can follow the cursor while her hair and staff move separately. GSAP handles her movement between chapters, Lenis smooths the scrolling, and Howler plays the music and sound effects.
+
+I keep my [portfolio content](src/content/site.ts) in one file. When I add a project, I can write the description and tech stack there without touching the animation code.
+
+## Run it locally
+
+With Git and Node.js 22 or 24 installed, run these commands one line at a time.
 
 ```sh
+git clone https://github.com/chandanik13/CheckMeHere.git
+cd CheckMeHere
 npm install
 npm run dev
 ```
 
-Open [localhost:3000](http://localhost:3000) or the address printed in the terminal.
-Use Ctrl+C to stop the server. On Windows, if PowerShell blocks npm.ps1, use the Command Prompt terminal in VS Code or type `npm.cmd` in place of `npm`.
+Open [localhost:3000](http://localhost:3000) or the address printed in your terminal. The artwork and audio are included, so you don’t need any API keys.
 
-## Check and build
+<details>
+<summary>Check the code and preview the production build</summary>
 
-Stop the dev server before running the following commands.
+Stop the development server with <kbd>Ctrl</kbd> + <kbd>C</kbd>, then run the following commands.
 
 ```sh
 npm run typecheck
@@ -28,43 +58,8 @@ npm run build
 npm start
 ```
 
-The build writes a static website to `out/`. The last command serves that folder locally.
-Open the URL displayed in your terminal. Double-clicking the HTML file skips the web server and breaks root-relative assets.
+The build creates a static site in <code>out/</code>. Open the address printed by the last command.
 
-## How to customize
+</details>
 
-| Change | File and setting |
-| --- | --- |
-| Name, education, bio, links, projects, skills, milestones, captions | `src/content/site.ts` |
-| Project links | Fill in each project's `repo` with its full GitHub URL. Until then each chest links to the profile. |
-| Skills | The first bar counts listed skills relative to the largest school. To display a self-rating, add a topic and your own 0–100 value to `ratings`. Use the exact topic spelling. |
-| Mimic | Set `mimic` to true on the chosen chest. The original choice is AtomAlign. |
-| Palette and fonts | Edit the variables in `src/app/globals.css` and the local font imports in `src/app/layout.tsx`. |
-| Landscapes | Swap the three WebP files in `public/art/`. Edit scene lighting in `src/styles/landscape.css`. |
-| Face, coat and staff | Edit `src/character/ElfHead.tsx` and `src/character/ElfArt.tsx`. |
-| Poses and movement | Use `src/styles/guide.css`, `src/character/Elf2D.ts` and the stops at the top of `src/character/Guide.tsx`. |
-| Music and sound effects | Replace `public/audio/theme.mp3` or the named effects. See [the sound map](public/audio/README.md). Restart the server. |
-
-## Try the interactions
-
-- Choose either entrance or scroll straight to the chapters. Sound is opt-in on every page load. Use the sliders icon for volume.
-- Use the diamond markers on desktop or the chapter menu on a phone. Tab through the controls and press Enter to activate them.
-- Open a spellbook, try all four chests, or press the guide to make her wave with the keyboard.
-- Hover over the guide, drag her by the collar, or let her rest for about eight seconds. Type `frieren` for the flower spell.
-- The system's reduced-motion setting disables the intro, particle effects and character animation.
-
-## Deploy on Vercel
-
-For a personal noncommercial portfolio, the [Hobby plan](https://vercel.com/docs/plans/hobby) has a free tier with usage limits.
-
-1. Review the contact details you want visible publicly. Create a new empty repository on GitHub.
-2. In VS Code, open Source Control, select **Initialize Repository**, stage your files, and commit them. Add your new remote and push. The included .gitignore excludes generated folders.
-3. Open [Vercel New Project](https://vercel.com/new), connect GitHub and import that repository.
-4. Set the root to the directory containing `package.json`. Select Next.js and keep the default build settings. The build command is `npm run build`. No environment variables are needed.
-5. Select **Deploy**. Test the resulting link on your phone and laptop. Push changes to your production branch to update the site.
-
-See [Vercel's Git deployment guide](https://vercel.com/docs/git) and [Next.js static export](https://nextjs.org/docs/15/app/guides/static-exports).
-
-## Files
-
-[FILE-TREE.md](FILE-TREE.md) lists the exact paths in the downloadable project. Start reading at `src/app/page.tsx`.
+[Project files](FILE-TREE.md) · [Sound effects](public/audio/README.md) · [LinkedIn](https://www.linkedin.com/in/chandani-kumari-3a6668315/) · [Email me](mailto:it.kumarichandani27@gmail.com)
