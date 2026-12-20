@@ -1,0 +1,41 @@
+.landscape,.particles,.intro { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none }
+.landscape { overflow: hidden }
+.landscape > div {
+  position: absolute; inset: -13px 0; background-size: cover; background-position: 71% center;
+  transition: opacity 1.25s; transform: translateY(var(--sky,0px));
+}
+.night, .field { background-image: url("/art/valley.webp") }
+.morning { background-image: url("/art/forest.webp"); opacity: 0 }
+.dusk { background-image: url("/art/arch.webp"); opacity: 0 }
+.landscape .field {
+  mask-image: linear-gradient(to bottom, transparent 74%, black 93%);
+  transform: translateY(var(--field,0px)); bottom: -29px;
+}
+[data-chapter="1"] .morning, [data-chapter="2"] .morning, [data-chapter="3"] .dusk, [data-chapter="4"] .dusk { opacity: 1 }
+:is([data-chapter="1"],[data-chapter="2"],[data-chapter="3"],[data-chapter="4"]) .field { opacity: 0 }
+.landscape::after, .landscape::before { content: ""; position: absolute; inset: 0; z-index: 1 }
+.landscape::after {
+  background: linear-gradient(90deg,#040d23a1,#08112968 36%,transparent 69%),
+    linear-gradient(0deg,#03091bd6,transparent 19%,transparent 85%,#05092159);
+}
+.landscape::before {
+  background: linear-gradient(90deg, #040d22de, #05132be8 43%, #09182b99 63%, #07142811 78%),
+    linear-gradient(180deg, #030e28b5, transparent 19%);
+  transition: opacity .9s;
+}
+[data-chapter="0"] .landscape::before { opacity: 0 }
+.particles { z-index: 8 }
+.intro {
+  pointer-events: auto; z-index: 50; overflow: hidden; display: grid; place-items: center;
+  background: linear-gradient(#050f28ad,#080e25bc),url("/art/valley.webp") center / cover;
+}
+.script { font: 400 min(12vw,19vh) var(--script); text-shadow: 0 0 13px #fff7c9,0 0 48px #fadda2 }
+.rune { display: inline-block }
+.meteor { position: absolute; height: 2px; width: 23vw; background: linear-gradient(90deg,white,transparent); rotate: -34deg; box-shadow: -12px 0 8px #fffceb4a }
+.curtain-half { position: absolute; width: 54%; height: 100%; top: 0; left: 0 }
+.curtain-half + .curtain-half { left: 50% }
+.curtain-half i {
+  position: absolute; width: 22px; height: 12px; border-radius: 95% 10% 95% 12%;
+  background: linear-gradient(140deg,#fff1de,#f7a5cf); box-shadow: 0 0 14px #fab7c4; opacity: .78;
+}
+.intro .btn { position: absolute; bottom: 6%; min-height: 42px; font-size: .9rem }
